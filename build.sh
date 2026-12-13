@@ -1,7 +1,7 @@
 #!/bin/bash
 
 mydir=$(cd `dirname $0` && pwd)
-mkdir $mydir/bin/ -p
+mkdir -p $mydir/bin/
 
 if [ "$1" = "clean" ]; then
     echo -n "Cleaning up..."
@@ -92,14 +92,14 @@ if [ $webOS -eq 1 ]; then
     echo "Building for LuneOS/webOS..."
     rm -rf $mydir/bin/*.ipk
     rm -rf $mydir/bin/www/*
-    cp $mydir/cordova-webos.js $mydir/enyo-app/cordova.js -f
+    cp -f $mydir/cordova-webos.js $mydir/enyo-app/cordova.js
     $mydir/enyo-app/tools/deploy.sh -w $verbose
     mv $mydir/enyo-app/deploy/bin/*.ipk $mydir/bin/
 fi
 
 if [ $www -eq 1 ]; then
     echo "Building for www..."
-    cp $mydir/cordova-www.js $mydir/enyo-app/cordova.js -f
+    cp -f $mydir/cordova-www.js $mydir/enyo-app/cordova.js
     $mydir/enyo-app/tools/deploy.sh $verbose
 fi
 
@@ -108,10 +108,10 @@ if [ $android -eq 1 ]; then
     rm -rf $mydir/bin/*.apk
     dirname=$mydir/cordova-wrapper
     cd $mydir/cordova-wrapper
-    mkdir $mydir/cordova-wrapper/www -p
+    mkdir -p $mydir/cordova-wrapper/www
     cordova platform add android
     echo "Copying to Cordova..."
-    cp $mydir/enyo-app/deploy/* $mydir/cordova-wrapper/www -R
+    cp -R $mydir/enyo-app/deploy/* $mydir/cordova-wrapper/www
     cd $mydir/cordova-wrapper
     echo "Building Cordova..."
     cordova build android
@@ -120,8 +120,8 @@ fi
 
 echo "Cleaning up..."
 if [ $www -eq 1 ]; then
-    mkdir $mydir/bin/www -p
-    cp $mydir/enyo-app/deploy/* $mydir/bin/www/ -R
+    mkdir -p $mydir/bin/www
+    cp -R $mydir/enyo-app/deploy/* $mydir/bin/www/
 fi
 rm -rf $mydir/enyo-app/deploy/*
 rm -rf $mydir/enyo-app/build/*
